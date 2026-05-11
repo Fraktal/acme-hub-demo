@@ -44,3 +44,5 @@ under `herald/cloud-bot` (field: `cypress_record_key`).
 
 Nightly cron rotates which spec is allowed to fail so the Cloud project always
 has fresh, varied Test Replay material.
+
+<!-- Auto-deploy connectivity verified: 2026-05-11 -->

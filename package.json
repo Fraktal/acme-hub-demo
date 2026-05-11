@@ -1,0 +1,15 @@
+{
+  "name": "acme-hub-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Acme Hub — Herald demo target. Cypress specs record to Cypress Cloud project 7putzk.",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:record": "cypress run --record",
+    "cy:record:chaos": "FAIL_TARGET=$(node -e \"const s=['passes-cleanly','auth-fails','slow-checkout','flaky-timer','a11y-violation'];console.log(s[new Date().getDate()%s.length])\") cypress run --record --env failTarget=$FAIL_TARGET"
+  },
+  "devDependencies": {
+    "cypress": "^15.4.0"
+  }
+}

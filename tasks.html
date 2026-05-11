@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tasks — Acme Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+  <nav data-cy="nav" class="border-b border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <a href="/" data-cy="brand" class="flex items-center gap-2 font-semibold">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
+        Acme Hub
+      </a>
+      <div class="flex items-center gap-6 text-sm">
+        <a href="/dashboard" data-cy="nav-dashboard" class="hover:text-blue-600">Dashboard</a>
+        <a href="/tasks" data-cy="nav-tasks" class="font-medium text-blue-600">Tasks</a>
+        <a href="/checkout" data-cy="nav-checkout" class="hover:text-blue-600">Checkout</a>
+        <a href="/settings" data-cy="nav-settings" class="hover:text-blue-600">Settings</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="mx-auto max-w-4xl px-6 py-10">
+    <div class="mb-6 flex items-center justify-between">
+      <h1 data-cy="page-title" class="text-3xl font-bold">Tasks</h1>
+      <div class="flex gap-2">
+        <input data-cy="new-task-input" type="text" placeholder="Add a task..." class="rounded border border-slate-300 px-3 py-1.5 text-sm" />
+        <button data-cy="add-task-btn" class="rounded bg-slate-900 px-3 py-1.5 text-sm text-white hover:bg-slate-700">Add</button>
+      </div>
+    </div>
+
+    <div data-cy="filter-bar" class="mb-4 flex gap-2 text-sm">
+      <button data-cy="filter-all" class="rounded bg-slate-900 px-3 py-1 text-white">All</button>
+      <button data-cy="filter-open" class="rounded border border-slate-300 px-3 py-1 hover:bg-slate-100">Open</button>
+      <button data-cy="filter-done" class="rounded border border-slate-300 px-3 py-1 hover:bg-slate-100">Done</button>
+    </div>
+
+    <ul data-cy="task-list" class="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
+      <li data-cy="task-item" class="flex items-center gap-3 px-5 py-4">
+        <input type="checkbox" data-cy="task-checkbox" />
+        <span class="flex-1">Draft Q2 OKRs</span>
+        <span class="rounded bg-rose-50 px-2 py-0.5 text-xs text-rose-700">high</span>
+      </li>
+      <li data-cy="task-item" class="flex items-center gap-3 px-5 py-4">
+        <input type="checkbox" data-cy="task-checkbox" checked />
+        <span class="flex-1 text-slate-400 line-through">Review vendor list</span>
+        <span class="rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-600">done</span>
+      </li>
+      <li data-cy="task-item" class="flex items-center gap-3 px-5 py-4">
+        <input type="checkbox" data-cy="task-checkbox" />
+        <span class="flex-1">Refresh onboarding doc</span>
+        <span class="rounded bg-amber-50 px-2 py-0.5 text-xs text-amber-700">medium</span>
+      </li>
+      <li data-cy="task-item" class="flex items-center gap-3 px-5 py-4">
+        <input type="checkbox" data-cy="task-checkbox" />
+        <span class="flex-1">Set up team sync</span>
+        <span class="rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-600">low</span>
+      </li>
+      <li data-cy="task-item" class="flex items-center gap-3 px-5 py-4">
+        <input type="checkbox" data-cy="task-checkbox" />
+        <span class="flex-1">Publish workflow templates</span>
+        <span class="rounded bg-amber-50 px-2 py-0.5 text-xs text-amber-700">medium</span>
+      </li>
+    </ul>
+  </main>
+</body>
+</html>

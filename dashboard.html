@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard — Acme Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+  <nav data-cy="nav" class="border-b border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <a href="/" data-cy="brand" class="flex items-center gap-2 font-semibold">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
+        Acme Hub
+      </a>
+      <div class="flex items-center gap-6 text-sm">
+        <a href="/dashboard" data-cy="nav-dashboard" class="font-medium text-blue-600">Dashboard</a>
+        <a href="/tasks" data-cy="nav-tasks" class="hover:text-blue-600">Tasks</a>
+        <a href="/checkout" data-cy="nav-checkout" class="hover:text-blue-600">Checkout</a>
+        <a href="/settings" data-cy="nav-settings" class="hover:text-blue-600">Settings</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="mx-auto max-w-6xl px-6 py-10">
+    <div class="mb-8">
+      <h1 data-cy="page-title" class="text-3xl font-bold">Dashboard</h1>
+      <p class="mt-1 text-sm text-slate-500">Snapshot across all projects this week</p>
+    </div>
+
+    <section class="grid grid-cols-4 gap-4">
+      <div data-cy="kpi-card" class="rounded-xl border border-slate-200 bg-white p-5">
+        <p class="text-xs uppercase tracking-wide text-slate-500">Open tasks</p>
+        <p data-cy="kpi-open" class="mt-2 text-3xl font-bold">42</p>
+        <p class="mt-1 text-xs text-emerald-600">↓ 12% week over week</p>
+      </div>
+      <div data-cy="kpi-card" class="rounded-xl border border-slate-200 bg-white p-5">
+        <p class="text-xs uppercase tracking-wide text-slate-500">In progress</p>
+        <p data-cy="kpi-progress" class="mt-2 text-3xl font-bold">17</p>
+        <p class="mt-1 text-xs text-slate-500">stable</p>
+      </div>
+      <div data-cy="kpi-card" class="rounded-xl border border-slate-200 bg-white p-5">
+        <p class="text-xs uppercase tracking-wide text-slate-500">Shipped this week</p>
+        <p data-cy="kpi-shipped" class="mt-2 text-3xl font-bold">28</p>
+        <p class="mt-1 text-xs text-emerald-600">↑ 8%</p>
+      </div>
+      <div data-cy="kpi-card" class="rounded-xl border border-slate-200 bg-white p-5">
+        <p class="text-xs uppercase tracking-wide text-slate-500">Blocked</p>
+        <p data-cy="kpi-blocked" class="mt-2 text-3xl font-bold">3</p>
+        <p class="mt-1 text-xs text-rose-600">needs attention</p>
+      </div>
+    </section>
+
+    <section class="mt-8 grid grid-cols-3 gap-6">
+      <div data-cy="chart-card" class="col-span-2 rounded-xl border border-slate-200 bg-white p-6">
+        <div class="mb-4 flex items-center justify-between">
+          <h2 class="font-semibold">Weekly throughput</h2>
+          <select data-cy="range-picker" class="rounded border border-slate-300 px-2 py-1 text-sm">
+            <option>Last 7 days</option>
+            <option>Last 30 days</option>
+            <option>This quarter</option>
+          </select>
+        </div>
+        <svg viewBox="0 0 600 200" class="w-full">
+          <polyline data-cy="chart-line" fill="none" stroke="#2563eb" stroke-width="3" points="0,160 80,140 160,110 240,130 320,90 400,60 480,80 600,40" />
+          <g fill="#2563eb">
+            <circle cx="0" cy="160" r="4"/><circle cx="80" cy="140" r="4"/><circle cx="160" cy="110" r="4"/>
+            <circle cx="240" cy="130" r="4"/><circle cx="320" cy="90" r="4"/><circle cx="400" cy="60" r="4"/>
+            <circle cx="480" cy="80" r="4"/><circle cx="600" cy="40" r="4"/>
+          </g>
+        </svg>
+      </div>
+      <div data-cy="activity-card" class="rounded-xl border border-slate-200 bg-white p-6">
+        <h2 class="mb-3 font-semibold">Recent activity</h2>
+        <ul class="space-y-3 text-sm">
+          <li data-cy="activity-item" class="flex justify-between"><span>Q2 review prep</span><span class="text-slate-400">2h</span></li>
+          <li data-cy="activity-item" class="flex justify-between"><span>Onboarding refresh</span><span class="text-slate-400">5h</span></li>
+          <li data-cy="activity-item" class="flex justify-between"><span>Vendor signed</span><span class="text-slate-400">1d</span></li>
+          <li data-cy="activity-item" class="flex justify-between"><span>Roadmap published</span><span class="text-slate-400">2d</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

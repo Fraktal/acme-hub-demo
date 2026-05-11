@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Loading report — Acme Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+  <!--
+    DELIBERATE: this page renders content after a 5-second delay.
+    Used for the slow-test / timeout demo path. Cypress tests with the default
+    4-second command timeout will fail to see #report-ready; tests that wait
+    explicitly via cy.get(..., { timeout: 8000 }) will succeed. Test Replay
+    will show the loading spinner held for 5s, then the report appearing —
+    exactly the kind of footage a "debug your slow tests" video needs.
+  -->
+  <nav data-cy="nav" class="border-b border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <a href="/" data-cy="brand" class="flex items-center gap-2 font-semibold">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
+        Acme Hub
+      </a>
+      <div class="flex items-center gap-6 text-sm">
+        <a href="/dashboard" data-cy="nav-dashboard" class="hover:text-blue-600">Dashboard</a>
+        <a href="/tasks" data-cy="nav-tasks" class="hover:text-blue-600">Tasks</a>
+        <a href="/checkout" data-cy="nav-checkout" class="hover:text-blue-600">Checkout</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="mx-auto max-w-3xl px-6 py-10">
+    <h1 data-cy="page-title" class="mb-6 text-3xl font-bold">Quarterly report</h1>
+    <p class="mb-6 text-sm text-slate-500">Aggregating data across 14 projects…</p>
+
+    <div id="loading" data-cy="loading-state" class="rounded-xl border border-slate-200 bg-white p-12 text-center">
+      <div class="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-blue-600"></div>
+      <p class="text-sm text-slate-500">Loading report…</p>
+    </div>
+
+    <div id="report-ready" data-cy="report-ready" class="hidden rounded-xl border border-slate-200 bg-white p-6">
+      <h2 class="mb-2 font-semibold">Q2 summary</h2>
+      <p class="text-sm text-slate-600">Throughput up 12% quarter over quarter. 8 of 14 projects ahead of plan. Two blocked.</p>
+      <ul class="mt-4 space-y-2 text-sm">
+        <li data-cy="report-row">Acme Tools — on track</li>
+        <li data-cy="report-row">Northwind — ahead 2 weeks</li>
+        <li data-cy="report-row">Initech — blocked on vendor</li>
+      </ul>
+    </div>
+  </main>
+
+  <script>
+    setTimeout(function () {
+      document.getElementById('loading').classList.add('hidden');
+      document.getElementById('report-ready').classList.remove('hidden');
+    }, 5000);
+  </script>
+</body>
+</html>

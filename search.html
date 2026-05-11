@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Search — Acme Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+  <!--
+    DELIBERATE: client-side search with an off-by-one bug.
+    Query "task" returns 3 results (correct).
+    Query "report" returns 0 results — even though "Quarterly report" exists.
+    Bug: filter checks title.startsWith() instead of title.includes().
+    Used by regression-button.cy.js to demonstrate "test passes on main,
+    fails on feature-branch after the regression lands" — Branch Review story.
+  -->
+  <nav data-cy="nav" class="border-b border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <a href="/" data-cy="brand" class="flex items-center gap-2 font-semibold">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
+        Acme Hub
+      </a>
+      <div class="flex items-center gap-6 text-sm">
+        <a href="/dashboard" data-cy="nav-dashboard" class="hover:text-blue-600">Dashboard</a>
+        <a href="/transactions" data-cy="nav-transactions" class="hover:text-blue-600">Transactions</a>
+        <a href="/tasks" data-cy="nav-tasks" class="hover:text-blue-600">Tasks</a>
+        <a href="/settings" data-cy="nav-settings" class="hover:text-blue-600">Settings</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="mx-auto max-w-4xl px-6 py-10">
+    <h1 data-cy="page-title" class="mb-6 text-3xl font-bold">Search</h1>
+    <div class="flex gap-2">
+      <input data-cy="search-input" type="text" placeholder="Search tasks, transactions, settings..." class="w-full rounded border border-slate-300 px-3 py-2" />
+      <button data-cy="search-btn" class="rounded bg-slate-900 px-4 py-2 text-sm text-white hover:bg-slate-700">Search</button>
+    </div>
+
+    <div id="results" data-cy="results" class="mt-6 hidden rounded-xl border border-slate-200 bg-white">
+      <ul id="results-list" data-cy="results-list" class="divide-y divide-slate-100"></ul>
+    </div>
+    <div id="empty" data-cy="empty-state" class="mt-6 hidden rounded-xl border border-dashed border-slate-300 bg-white p-12 text-center text-sm text-slate-500">
+      No matches.
+    </div>
+
+    <script>
+      const ITEMS = [
+        { title: 'Draft Q2 OKRs', type: 'task' },
+        { title: 'Review vendor list', type: 'task' },
+        { title: 'Refresh onboarding doc', type: 'task' },
+        { title: 'TX-1038 Globex', type: 'transaction' },
+        { title: 'TX-1037 Northwind', type: 'transaction' },
+        { title: 'Quarterly report', type: 'document' },
+        { title: 'Pricing review', type: 'document' },
+        { title: 'Notification settings', type: 'settings' },
+      ];
+      function buildResultRow(item) {
+        const li = document.createElement('li');
+        li.setAttribute('data-cy', 'result-row');
+        li.className = 'px-5 py-3 flex justify-between';
+        const title = document.createElement('span');
+        title.textContent = item.title;
+        const type = document.createElement('span');
+        type.className = 'text-xs text-slate-400';
+        type.textContent = item.type;
+        li.append(title, type);
+        return li;
+      }
+      function runSearch(q) {
+        const list = document.getElementById('results-list');
+        const results = document.getElementById('results');
+        const empty = document.getElementById('empty');
+        const norm = q.toLowerCase();
+        // BUG (intentional): startsWith instead of includes
+        const matches = ITEMS.filter(i => i.title.toLowerCase().startsWith(norm));
+        list.replaceChildren(...matches.map(buildResultRow));
+        results.classList.toggle('hidden', matches.length === 0);
+        empty.classList.toggle('hidden', matches.length !== 0);
+      }
+      function readQuery() {
+        const p = new URLSearchParams(window.location.search).get('q');
+        if (p) {
+          document.querySelector('[data-cy=search-input]').value = p;
+          runSearch(p);
+        }
+      }
+      document.querySelector('[data-cy=search-btn]').addEventListener('click', () => {
+        const q = document.querySelector('[data-cy=search-input]').value;
+        history.replaceState({}, '', '?q=' + encodeURIComponent(q));
+        runSearch(q);
+      });
+      readQuery();
+    </script>
+  </main>
+</body>
+</html>

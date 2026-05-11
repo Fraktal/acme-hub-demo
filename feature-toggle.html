@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Feature toggles — Acme Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+  <!--
+    DELIBERATE: an internal-looking "feature flags" page. The "experimental
+    parallel sync" flag is OFF. Used in the Branch Review / Smart Orchestration
+    narratives: a feature-branch flips this ON, breaks a downstream test,
+    and Cypress Cloud's branch comparison catches the regression before merge.
+  -->
+  <nav data-cy="nav" class="border-b border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <a href="/" data-cy="brand" class="flex items-center gap-2 font-semibold">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
+        Acme Hub
+      </a>
+      <div class="flex items-center gap-6 text-sm">
+        <a href="/dashboard" data-cy="nav-dashboard" class="hover:text-blue-600">Dashboard</a>
+        <a href="/transactions" data-cy="nav-transactions" class="hover:text-blue-600">Transactions</a>
+        <a href="/feature-toggle" data-cy="nav-features" class="font-medium text-blue-600">Features</a>
+        <a href="/settings" data-cy="nav-settings" class="hover:text-blue-600">Settings</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="mx-auto max-w-4xl px-6 py-10">
+    <h1 data-cy="page-title" class="mb-2 text-3xl font-bold">Feature toggles</h1>
+    <p class="mb-8 text-sm text-slate-500">Internal — workspace administrators only</p>
+
+    <div class="rounded-xl border border-slate-200 bg-white">
+      <ul class="divide-y divide-slate-100">
+        <li data-cy="flag-row" class="flex items-center justify-between px-6 py-4">
+          <div>
+            <p class="font-medium">Experimental parallel sync</p>
+            <p class="text-xs text-slate-500">Allows multiple devices to edit a task simultaneously</p>
+          </div>
+          <span data-cy="flag-status" data-flag="parallel-sync" data-value="off" class="rounded bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">off</span>
+        </li>
+        <li data-cy="flag-row" class="flex items-center justify-between px-6 py-4">
+          <div>
+            <p class="font-medium">AI summaries</p>
+            <p class="text-xs text-slate-500">Generate weekly digests of activity automatically</p>
+          </div>
+          <span data-cy="flag-status" data-flag="ai-summaries" data-value="on" class="rounded bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">on</span>
+        </li>
+        <li data-cy="flag-row" class="flex items-center justify-between px-6 py-4">
+          <div>
+            <p class="font-medium">Dark mode (beta)</p>
+            <p class="text-xs text-slate-500">Theme switch for users who prefer dim displays</p>
+          </div>
+          <span data-cy="flag-status" data-flag="dark-mode" data-value="on" class="rounded bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">on</span>
+        </li>
+        <li data-cy="flag-row" class="flex items-center justify-between px-6 py-4">
+          <div>
+            <p class="font-medium">Inline command palette</p>
+            <p class="text-xs text-slate-500">Press <kbd class="rounded bg-slate-100 px-1.5 py-0.5 text-xs">⌘K</kbd> to open quick-jump</p>
+          </div>
+          <span data-cy="flag-status" data-flag="command-palette" data-value="off" class="rounded bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">off</span>
+        </li>
+        <li data-cy="flag-row" class="flex items-center justify-between px-6 py-4">
+          <div>
+            <p class="font-medium">Slack notifications</p>
+            <p class="text-xs text-slate-500">Push events to a connected Slack workspace</p>
+          </div>
+          <span data-cy="flag-status" data-flag="slack" data-value="on" class="rounded bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">on</span>
+        </li>
+      </ul>
+    </div>
+  </main>
+</body>
+</html>

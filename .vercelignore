@@ -1,0 +1,10 @@
+node_modules
+cypress
+cypress.config.js
+package.json
+package-lock.json
+.git
+.gitignore
+.github
+README.md
+STORYBOARD.md

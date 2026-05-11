@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>New project — Acme Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+  <!--
+    Multi-step form wizard. Three steps: Details -> Team -> Review.
+    Used by form-multi-step.cy.js for validation flow demos. The "Next"
+    button on step 1 is intentionally disabled until both required fields
+    are filled (demonstrates form-state assertions in Cypress).
+  -->
+  <nav data-cy="nav" class="border-b border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <a href="/" data-cy="brand" class="flex items-center gap-2 font-semibold">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
+        Acme Hub
+      </a>
+      <div class="flex items-center gap-6 text-sm">
+        <a href="/dashboard" data-cy="nav-dashboard" class="hover:text-blue-600">Dashboard</a>
+        <a href="/tasks" data-cy="nav-tasks" class="hover:text-blue-600">Tasks</a>
+        <a href="/settings" data-cy="nav-settings" class="hover:text-blue-600">Settings</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="mx-auto max-w-2xl px-6 py-10">
+    <h1 data-cy="page-title" class="mb-6 text-3xl font-bold">New project</h1>
+
+    <ol data-cy="step-indicator" class="mb-8 flex items-center gap-4 text-sm">
+      <li data-cy="step-dot" data-step="1" data-active="true" class="flex items-center gap-2 font-medium text-blue-600">
+        <span class="flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 text-xs text-white">1</span>
+        Details
+      </li>
+      <li class="text-slate-300">›</li>
+      <li data-cy="step-dot" data-step="2" data-active="false" class="flex items-center gap-2 text-slate-400">
+        <span class="flex h-6 w-6 items-center justify-center rounded-full bg-slate-200 text-xs">2</span>
+        Team
+      </li>
+      <li class="text-slate-300">›</li>
+      <li data-cy="step-dot" data-step="3" data-active="false" class="flex items-center gap-2 text-slate-400">
+        <span class="flex h-6 w-6 items-center justify-center rounded-full bg-slate-200 text-xs">3</span>
+        Review
+      </li>
+    </ol>
+
+    <section data-cy="step-panel" data-current-step="1" class="rounded-xl border border-slate-200 bg-white p-6">
+      <h2 class="mb-4 font-semibold">Project details</h2>
+
+      <div class="mb-4">
+        <label for="project-name" class="mb-1 block text-sm font-medium">Project name</label>
+        <input id="project-name" data-cy="input-project-name" type="text" required class="w-full rounded border border-slate-300 px-3 py-2" />
+      </div>
+
+      <div class="mb-4">
+        <label for="project-key" class="mb-1 block text-sm font-medium">Project key</label>
+        <input id="project-key" data-cy="input-project-key" type="text" required maxlength="6" placeholder="e.g. ACME" class="w-full rounded border border-slate-300 px-3 py-2 uppercase" />
+        <p class="mt-1 text-xs text-slate-500">3–6 uppercase letters. Used as the task prefix (e.g. ACME-142).</p>
+      </div>
+
+      <div class="mb-6">
+        <label for="project-template" class="mb-1 block text-sm font-medium">Template</label>
+        <select id="project-template" data-cy="select-template" class="w-full rounded border border-slate-300 px-3 py-2">
+          <option>Blank</option>
+          <option>Sprint</option>
+          <option>Kanban</option>
+          <option>Launch plan</option>
+        </select>
+      </div>
+
+      <div class="flex justify-between">
+        <button data-cy="back-btn" class="rounded border border-slate-300 px-4 py-2 text-sm text-slate-400" disabled>Back</button>
+        <button data-cy="next-btn" data-state="disabled" class="cursor-not-allowed rounded bg-slate-300 px-4 py-2 text-sm text-white" disabled>Next</button>
+      </div>
+    </section>
+
+    <script>
+      // Enable Next once both required fields are filled.
+      const name = document.querySelector('[data-cy=input-project-name]');
+      const key = document.querySelector('[data-cy=input-project-key]');
+      const next = document.querySelector('[data-cy=next-btn]');
+      function refresh() {
+        const ok = name.value.trim().length > 0 && key.value.trim().length >= 3;
+        if (ok) {
+          next.disabled = false;
+          next.dataset.state = 'enabled';
+          next.className = 'rounded bg-slate-900 px-4 py-2 text-sm text-white hover:bg-slate-700';
+        } else {
+          next.disabled = true;
+          next.dataset.state = 'disabled';
+          next.className = 'cursor-not-allowed rounded bg-slate-300 px-4 py-2 text-sm text-white';
+        }
+      }
+      name.addEventListener('input', refresh);
+      key.addEventListener('input', refresh);
+    </script>
+  </main>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Transactions — Acme Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+  <nav data-cy="nav" class="border-b border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <a href="/" data-cy="brand" class="flex items-center gap-2 font-semibold">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
+        Acme Hub
+      </a>
+      <div class="flex items-center gap-6 text-sm">
+        <a href="/dashboard" data-cy="nav-dashboard" class="hover:text-blue-600">Dashboard</a>
+        <a href="/transactions" data-cy="nav-transactions" class="font-medium text-blue-600">Transactions</a>
+        <a href="/tasks" data-cy="nav-tasks" class="hover:text-blue-600">Tasks</a>
+        <a href="/settings" data-cy="nav-settings" class="hover:text-blue-600">Settings</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="mx-auto max-w-6xl px-6 py-10">
+    <div class="mb-6 flex items-center justify-between">
+      <h1 data-cy="page-title" class="text-3xl font-bold">Transactions</h1>
+      <button data-cy="refresh-btn" class="rounded border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-100">Refresh</button>
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-white">
+      <table data-cy="txn-table" class="w-full text-sm">
+        <thead class="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
+          <tr>
+            <th class="px-5 py-3 text-left">ID</th>
+            <th class="px-5 py-3 text-left">Date</th>
+            <th class="px-5 py-3 text-left">Vendor</th>
+            <th class="px-5 py-3 text-right">Amount</th>
+            <th class="px-5 py-3 text-left">Status</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr data-cy="txn-row"><td class="px-5 py-3">TX-1041</td><td class="px-5 py-3 text-slate-600">2026-05-08</td><td class="px-5 py-3">Northwind</td><td class="px-5 py-3 text-right font-medium">$2,400.00</td><td class="px-5 py-3"><span class="rounded bg-emerald-50 px-2 py-0.5 text-xs text-emerald-700">paid</span></td></tr>
+          <tr data-cy="txn-row"><td class="px-5 py-3">TX-1040</td><td class="px-5 py-3 text-slate-600">2026-05-07</td><td class="px-5 py-3">Initech</td><td class="px-5 py-3 text-right font-medium">$890.00</td><td class="px-5 py-3"><span class="rounded bg-amber-50 px-2 py-0.5 text-xs text-amber-700">pending</span></td></tr>
+          <tr data-cy="txn-row"><td class="px-5 py-3">TX-1039</td><td class="px-5 py-3 text-slate-600">2026-05-05</td><td class="px-5 py-3">Pied Piper</td><td class="px-5 py-3 text-right font-medium">$1,250.00</td><td class="px-5 py-3"><span class="rounded bg-emerald-50 px-2 py-0.5 text-xs text-emerald-700">paid</span></td></tr>
+          <tr data-cy="txn-row"><td class="px-5 py-3">TX-1038</td><td class="px-5 py-3 text-slate-600">2026-05-03</td><td class="px-5 py-3">Globex</td><td class="px-5 py-3 text-right font-medium">$540.00</td><td class="px-5 py-3"><span class="rounded bg-rose-50 px-2 py-0.5 text-xs text-rose-700">failed</span></td></tr>
+          <tr data-cy="txn-row"><td class="px-5 py-3">TX-1037</td><td class="px-5 py-3 text-slate-600">2026-05-01</td><td class="px-5 py-3">Northwind</td><td class="px-5 py-3 text-right font-medium">$3,100.00</td><td class="px-5 py-3"><span class="rounded bg-emerald-50 px-2 py-0.5 text-xs text-emerald-700">paid</span></td></tr>
+          <tr data-cy="txn-row"><td class="px-5 py-3">TX-1036</td><td class="px-5 py-3 text-slate-600">2026-04-28</td><td class="px-5 py-3">Initech</td><td class="px-5 py-3 text-right font-medium">$120.00</td><td class="px-5 py-3"><span class="rounded bg-amber-50 px-2 py-0.5 text-xs text-amber-700">pending</span></td></tr>
+          <tr data-cy="txn-row"><td class="px-5 py-3">TX-1035</td><td class="px-5 py-3 text-slate-600">2026-04-25</td><td class="px-5 py-3">Pied Piper</td><td class="px-5 py-3 text-right font-medium">$750.00</td><td class="px-5 py-3"><span class="rounded bg-emerald-50 px-2 py-0.5 text-xs text-emerald-700">paid</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-4 flex items-center justify-between text-xs text-slate-500">
+      <span data-cy="txn-count">7 of 142 transactions</span>
+      <div data-cy="pagination" class="flex gap-1">
+        <button class="rounded border border-slate-300 px-2 py-1">‹</button>
+        <button class="rounded bg-slate-900 px-2 py-1 text-white">1</button>
+        <button class="rounded border border-slate-300 px-2 py-1">2</button>
+        <button class="rounded border border-slate-300 px-2 py-1">3</button>
+        <button class="rounded border border-slate-300 px-2 py-1">›</button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
